@@ -1,134 +1,168 @@
-
 <!DOCTYPE html>
 <html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Cafe House — Buyurtma</title>
+    <meta name="description" content="Cafe House: savat va buyurtmani rasmiylashtirish.">
+    <title>Buyurtmani rasmiylashtirish — Cafe House</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
-<body>
+<body data-page="order">
 
-<header>
-    <h1>☕ Cafe House</h1>
-    <nav>
-        <a href="index.html">Bosh sahifa</a>
-        <a href="menu.html">Menyuga qaytish</a>
-    </nav>
-</header>
-
-<main>
-    <h2 class="page-title">📦 Buyurtmangiz</h2>
-
-    <div class="checkout-grid">
-
-        <section class="panel">
-            <h3>🛒 Tanlangan mahsulotlar</h3>
-
-            <div id="order-items"></div>
-
-            
-<div class="price-summary">
-    <div>
-        <span>Mahsulotlar narxi:</span>
-        <strong id="subtotal">0 so'm</strong>
-    </div>
-
-    <div>
-        <span>Yetkazib berish:</span>
-        <strong id="delivery-cost">0 so'm</strong>
-    </div>
-
-    <div class="grand-total">
-        <span>Jami to'lov:</span>
-        <strong id="order-total">0 so'm</strong>
-    </div>
+<div class="topbar">
+    🚚 <b>150 000 so'm</b>dan oshgan buyurtmalarga yetkazib berish bepul &nbsp;·&nbsp; Promokod: <b>CAFE10</b> — 10% chegirma
 </div>
 
+<header class="site-header">
+    <div class="container header-row">
+        <a href="index.html" class="logo">☕ <span>Cafe House</span></a>
 
-            <a href="menu.html" class="btn">
-                ← Menyuga qaytish
-            </a>
-        </section>
+        <nav class="main-nav" aria-label="Asosiy menyu">
+            <a href="index.html" data-nav="home">Bosh sahifa</a>
+            <a href="menu.html" data-nav="menu">Katalog</a>
+            <a href="menu.html?sale=1" data-nav="sale">Aksiyalar</a>
+            <a href="orders.html" data-nav="orders">Buyurtmalarim</a>
+        </nav>
 
-        <section class="panel">
-            <h3>👤 Buyurtmachi ma'lumotlari</h3>
+        <form class="header-search" action="menu.html" role="search">
+            <input type="search" name="q" id="header-search" placeholder="Taom yoki ichimlik qidiring..." aria-label="Qidirish">
+        </form>
 
-            <form id="order-form">
+        <div class="header-actions">
+            <a href="menu.html?fav=1" class="icon-btn" aria-label="Sevimlilar">♡<span class="count" data-fav-count hidden>0</span></a>
+            <button type="button" class="icon-btn" data-action="open-cart" aria-label="Savat">🛒<span class="count" data-cart-count hidden>0</span></button>
+            <button type="button" class="icon-btn menu-toggle" data-action="toggle-nav" aria-label="Menyuni ochish">☰</button>
+        </div>
+    </div>
+</header>
 
-                <label for="customer-name">Ism va familiya</label>
-                <input
-                    id="customer-name"
-                    name="name"
-                    type="text"
-                    placeholder="Ismingizni kiriting"
-                    required
-                >
+<main class="container">
+    <section class="page-hero">
+        <div class="breadcrumbs"><a href="index.html">Bosh sahifa</a> / <a href="menu.html">Katalog</a> / Buyurtma</div>
+        <h1>Buyurtmani rasmiylashtirish</h1>
+    </section>
 
-                <label for="customer-phone">Telefon raqami</label>
-                <input
-                    id="customer-phone"
-                    name="phone"
-                    type="tel"
-                    placeholder="+998 90 123 45 67"
-                    required
-                >
+    <div class="checkout" id="checkout-layout">
+        <div>
+            <section class="panel">
+                <h3>🛒 Savatdagi mahsulotlar</h3>
+                <div id="checkout-items"></div>
+            </section>
 
-                <label for="customer-address">Yetkazib berish manzili</label>
+            <section class="panel">
+                <h3>👤 Buyurtmachi ma'lumotlari</h3>
+                <form id="order-form" novalidate>
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="customer-name">Ism va familiya</label>
+                            <input id="customer-name" name="name" type="text" autocomplete="name" placeholder="Ismingiz" required minlength="2">
+                        </div>
+                        <div class="field">
+                            <label for="customer-phone">Telefon raqami</label>
+                            <input id="customer-phone" name="phone" type="tel" autocomplete="tel" placeholder="+998 90 123 45 67" required>
+                        </div>
 
-<!-- Yetkazib berish usuli -->
-<label for="delivery-method">🚚 Yetkazib berish usuli</label>
-<select id="delivery-method" name="delivery" required>
-    <option value="delivery">Manzilga yetkazish</option>
-    <option value="pickup">Kafedan olib ketish</option>
-</select>
+                        <div class="field full">
+                            <label>🚚 Olish usuli</label>
+                            <div class="option-group">
+                                <label class="option"><input type="radio" name="delivery" value="delivery" checked>
+                                    <span><b>Manzilga yetkazish</b><small>15 000 so'm · 150 000 dan bepul</small></span></label>
+                                <label class="option"><input type="radio" name="delivery" value="pickup">
+                                    <span><b>Olib ketish</b><small>Kafedan, bepul</small></span></label>
+                            </div>
+                        </div>
 
-<!-- Yetkazib berish vaqti -->
-<label for="delivery-time">🕒 Yetkazib berish vaqti</label>
-<select id="delivery-time" name="time" required>
-    <option value="asap">Imkon qadar tezroq</option>
-    <option value="12:00-13:00">12:00–13:00</option>
-    <option value="13:00-14:00">13:00–14:00</option>
-    <option value="14:00-15:00">14:00–15:00</option>
-    <option value="18:00-19:00">18:00–19:00</option>
-</select>
+                        <div class="field full" id="address-field">
+                            <label for="customer-address">Yetkazib berish manzili</label>
+                            <textarea id="customer-address" name="address" autocomplete="street-address" placeholder="Tuman, ko'cha, uy, xonadon" required></textarea>
+                        </div>
 
-<!-- To'lov usuli -->
-<label for="payment-method">💳 To'lov usuli</label>
-<select id="payment-method" name="payment" required>
-    <option value="cash">Naqd pul</option>
-    <option value="card">Karta orqali</option>
-    <option value="upon-delivery">Yetkazilganda to'lash</option>
-</select>
+                        <div class="field">
+                            <label for="delivery-time">🕒 Vaqt</label>
+                            <select id="delivery-time" name="time">
+                                <option value="asap">Imkon qadar tezroq</option>
+                                <option value="12:00-13:00">12:00–13:00</option>
+                                <option value="13:00-14:00">13:00–14:00</option>
+                                <option value="14:00-15:00">14:00–15:00</option>
+                                <option value="18:00-19:00">18:00–19:00</option>
+                                <option value="19:00-20:00">19:00–20:00</option>
+                            </select>
+                        </div>
 
-                <textarea
-                    id="customer-address"
-                    name="address"
-                    placeholder="Tuman, ko'cha, uy"
-                    required
-                ></textarea>
+                        <div class="field">
+                            <label for="payment-method">💳 To'lov usuli</label>
+                            <select id="payment-method" name="payment">
+                                <option value="cash">Naqd pul</option>
+                                <option value="card">Karta orqali (Click / Payme)</option>
+                                <option value="upon-delivery">Yetkazilganda to'lash</option>
+                            </select>
+                        </div>
 
-                <label for="customer-note">Qo'shimcha izoh</label>
-                <textarea
-                    id="customer-note"
-                    name="note"
-                    placeholder="Ixtiyoriy"
-                ></textarea>
+                        <div class="field full">
+                            <label for="customer-note">Qo'shimcha izoh</label>
+                            <textarea id="customer-note" name="note" placeholder="Masalan: achchiq qilmang, domofon ishlamaydi (ixtiyoriy)"></textarea>
+                        </div>
+                    </div>
+                </form>
+            </section>
+        </div>
 
-                <button type="submit" class="btn gold submit">
-                    ✅ Buyurtmani qabul qilish
-                </button>
-
+        <aside class="panel summary-panel">
+            <h3>Buyurtma xulosasi</h3>
+            <form class="promo-form" id="promo-form">
+                <input name="code" type="text" placeholder="Promokod" aria-label="Promokod">
+                <button type="submit" class="btn btn-dark sm">Qo'llash</button>
             </form>
-        </section>
-
+            <div id="order-summary"></div>
+            <button type="submit" form="order-form" id="submit-order" class="btn btn-primary btn-block lg" style="margin-top:16px">
+                ✅ Buyurtma berish
+            </button>
+            <p class="secure-note">🔒 Ma'lumotlaringiz faqat buyurtma uchun ishlatiladi</p>
+        </aside>
     </div>
 
     <section id="confirmation" class="panel confirmation" hidden></section>
 </main>
 
-<footer>© 2026 Cafe House</footer>
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div>
+                <a href="index.html" class="logo">☕ Cafe House</a>
+                <p>Mazali taomlar, xushbo'y qahva va shirin desertlar — onlayn buyurtma bering, biz eshigingizgacha yetkazamiz.</p>
+            </div>
+            <div>
+                <h4>Do'kon</h4>
+                <a href="menu.html">Katalog</a>
+                <a href="menu.html?sale=1">Aksiyalar</a>
+                <a href="menu.html?fav=1">Sevimlilar</a>
+                <a href="orders.html">Buyurtmalarim</a>
+            </div>
+            <div>
+                <h4>Kategoriyalar</h4>
+                <a href="menu.html?cat=Burgerlar">Burgerlar</a>
+                <a href="menu.html?cat=Pitsalar">Pitsalar</a>
+                <a href="menu.html?cat=Issiq%20ichimliklar">Qahva</a>
+                <a href="menu.html?cat=Shirinliklar">Shirinliklar</a>
+            </div>
+            <div>
+                <h4>Aloqa</h4>
+                <p>🕒 Har kuni 09:00–22:00<br>
+                📍 Manzilingizni shu yerga yozing<br>
+                📱 Telefon raqamingizni shu yerga yozing</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© 2026 Cafe House. Barcha huquqlar himoyalangan.</span>
+            <span>Muallif: Quvonchbek Turayev</span>
+        </div>
+    </div>
+</footer>
 
 </body>
 </html>
